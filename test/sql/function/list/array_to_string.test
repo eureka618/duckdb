@@ -29,6 +29,21 @@ SELECT array_to_string([], '-')
 (empty)
 
 query I
+SELECT array_to_string([NULL, NULL]::VARCHAR[], '-')
+----
+(empty)
+
+query I
+SELECT array_to_string([NULL, '', 'a', NULL], '-')
+----
+-a
+
+query II
+SELECT array_to_string_comma_default([NULL, NULL]::VARCHAR[]), array_to_string_comma_default(NULL)
+----
+(empty)	NULL
+
+query I
 SELECT array_to_string([i, i + 1], '-') FROM range(6) t(i) WHERE i<=2 OR i>4
 ----
 0-1
